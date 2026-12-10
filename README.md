@@ -4,7 +4,7 @@
 
 # BiglySales MCP Server
 
-Connect Claude, ChatGPT or any MCP client to your [BiglySales](https://biglysales.com) workspace and configure the AI sales assistant that calls and texts your leads, by chatting instead of clicking through settings.
+Connect Claude, ChatGPT or any MCP client to your [BiglySales](https://biglysales.com) workspace and configure and run the AI sales assistant that calls and texts your leads, by chatting instead of clicking through settings.
 
 This is a hosted (remote) MCP server. There is nothing to install or run. This repository holds the public listing, connection details and registry metadata; the server itself runs at BiglySales.
 
@@ -18,18 +18,24 @@ This is a hosted (remote) MCP server. There is nothing to install or run. This r
 ## What you can do
 
 - Review and change AI settings such as timezone, guard rails and whether AI is enabled.
-- Edit the company variables, intros, opening messages and qualifying questions your assistant uses.
+- Edit the company variables, intros, opening messages and qualifying questions your assistant uses, with a built-in prompt-writing guide.
 - Switch the voice assistant's LLM, voice or speech-to-text model and tune its prompt.
 - Manage the SMS agents that answer inbound texts.
 - Set up follow-up sequences, first-day follow-ups and working hours.
 - Manage outbound webhooks, AI tool settings and Web Calling (embed snippet and allowed domains).
+- Set up booking calendars, availability and blocked time for appointments your AI books.
+- Import a contact list into your CRM from a CSV or Excel file you provide.
+- Review call history, results and transcripts and lead statistics, and export call history to a spreadsheet.
+- Run a readiness check before calling, then start, schedule or cancel AI call and voicemail blasts to contacts you choose.
+- Buy BiglyTelephony phone numbers, register 10DLC brands and campaigns, and complete business verification.
 - Preview the exact context your assistant will use on a call, without placing one.
 
-It does **not** read or edit contacts, lists, calls, messages, billing or phone numbers, and it never places calls or sends messages.
+It does not change your subscription plan, and it does not send one-off texts or emails.
 
 ### Safe by design
 
 - Every change is shown to you as a preview first and is only applied after you confirm it.
+- Actions that contact people or cost money (blasts and phone number purchases) show the audience or order and the estimated cost in the preview and need their own confirmation. Blasts reach only the primary phone of the contacts you choose, never your whole workspace, and are capped per workspace.
 - Credentials and API keys are entered in the BiglySales app, never in chat. Stored ones always come back masked.
 - Credit data is never shown.
 - Each connection is tied to you and to one workspace, and every change is audited.
@@ -53,7 +59,7 @@ Claude Team and Enterprise Owners can add the connector for the whole organizati
 
 ### ChatGPT
 
-Add a custom MCP server with the URL `https://app.biglysales.com/mcp` and Authentication set to **OAuth** (leave client ID and secret empty), then sign in and allow access.
+Install **BiglySales** from the ChatGPT plugin directory, or add a custom MCP server with the URL `https://app.biglysales.com/mcp` and Authentication set to **OAuth** (leave client ID and secret empty), then sign in and allow access.
 
 ### Claude Code, Codex, Cursor, VS Code, Windsurf, Gemini CLI and other clients
 
@@ -91,6 +97,7 @@ Each area has a read tool and an update tool. Update tools work in two steps: `p
 | Tool | Title | Type |
 |---|---|---|
 | `tenant_ai_onboarding_guide` | Get onboarding guide | Read-only |
+| `tenant_ai_prompting_guide` | Get prompting guide file | Read-only |
 | `tenant_ai_settings` | Read AI settings | Read-only |
 | `tenant_ai_settings_update` | Update AI settings | Write |
 | `tenant_ai_company_variables` | Read company variables | Read-only |
@@ -112,14 +119,32 @@ Each area has a read tool and an update tool. Update tools work in two steps: `p
 | `tenant_ai_web_call` | Read web calling settings | Read-only |
 | `tenant_ai_web_call_update` | Update web calling settings | Write |
 | `tenant_ai_call_context_preview` | Preview AI call context | Read-only |
+| `tenant_ai_call_history` | Call history, results and transcripts | Read-only |
+| `tenant_ai_call_history_export` | Export call history to a file | Write (queues an export, changes no data) |
+| `tenant_ai_leads_statistics` | Leads statistics (Statistics → Leads screen) | Read-only |
+| `tenant_ai_readiness_check` | Check AI readiness | Read-only |
+| `tenant_availability` | Read availability | Read-only |
+| `tenant_availability_update` | Update availability | Write |
+| `crm_list_import` | Check a contact list import | Read-only |
+| `crm_list_import_update` | Import a contact list | Write |
+| `tenant_blasts` | Read call and voicemail blasts | Read-only |
+| `tenant_blasts_update` | Start or schedule call and voicemail blasts | Write (contacts people) |
+| `tenant_ai_sinch_numbers` | Read BiglyTelephony numbers | Read-only |
+| `tenant_ai_sinch_numbers_update` | Buy BiglyTelephony numbers | Write (billed) |
+| `tenant_ai_sinch_10dlc` | Read Sinch 10DLC registrations | Read-only |
+| `tenant_ai_sinch_10dlc_update` | Register Sinch 10DLC brands and campaigns | Write |
+| `tenant_ai_business_verification` | Read business verification | Read-only |
+| `tenant_ai_business_verification_update` | Fill in and submit business verification | Write |
 
-The server also provides guided prompts (onboarding, working hours, follow-up sequences, voice and model changes, SMS agents, diagnosing blocked calls) and reference resources (settings, placeholders, models, prompt-writing guide).
+The server also provides guided prompts (onboarding, working hours, follow-up sequences, voice and model changes, SMS agents, diagnosing blocked calls, reviewing call history, setting up booking calendars) and reference resources (settings, placeholders, models, prompt-writing guide).
 
 ## Example prompts
 
 - "Show me my AI assistant's current settings."
 - "Change my follow-up working hours to 9am–5pm Eastern, Monday to Friday."
 - "Preview what my AI will say on a web call."
+- "Summarize my AI calls from this week."
+- "Is my workspace ready to start a call blast?"
 
 ## Support, privacy and terms
 
