@@ -35,7 +35,7 @@ It does not change your subscription plan, and it does not send one-off texts or
 ### Safe by design
 
 - Every change is shown to you as a preview first and is only applied after you confirm it.
-- Actions that contact people or cost money (blasts and phone number purchases) show the audience or order and the estimated cost in the preview and need their own confirmation. Blasts reach only the primary phone of the contacts you choose, never your whole workspace, and are capped per workspace.
+- Actions that contact people or cost money (blasts and phone number purchases) show the audience or the order in the preview, with the estimated cost for blasts, and need their own confirmation. Blasts reach only the primary phone of the contacts you choose, never your whole workspace, and are capped per workspace.
 - Credentials and API keys are entered in the BiglySales app, never in chat. Stored ones always come back masked.
 - Credit data is never shown.
 - Each connection is tied to you and to one workspace, and every change is audited.
