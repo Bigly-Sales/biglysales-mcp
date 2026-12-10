@@ -1,7 +1,7 @@
 {
   "name": "biglysales",
-  "version": "1.0.0",
-  "description": "Configure the AI sales assistant (voice, SMS, follow-ups, web calling) of your BiglySales workspace.",
+  "version": "1.1.0",
+  "description": "Configure and run your BiglySales AI sales assistant: voice, SMS, follow-ups, calendars and blasts.",
   "mcpServers": {
     "biglysales": {
       "httpUrl": "https://app.biglysales.com/mcp"
